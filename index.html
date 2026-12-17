@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Peta Kelas VII - SMPS YPK PNIEL PAAM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js untuk Sound Effect (Tanpa URL Eksternal) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Latar Belakang Pemandangan Laut */
+        .ocean-bg {
+            background: linear-gradient(135deg, rgba(2, 132, 199, 0.85), rgba(3, 105, 161, 0.9)),
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+        /* Animasi Halus */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        /* Efek Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="ocean-bg min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- Navbar Atas (Hanya muncul setelah Login) -->
+    <header id="top-nav" class="hidden sticky top-0 z-40 glass-dark text-white shadow-lg border-b border-sky-400/30">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <div class="bg-sky-500 p-2 rounded-xl shadow">
+                    <i class="fa-solid fa-map-location-dot text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-sm sm:text-base leading-tight">MPI PETA - KELAS VII</h1>
+                    <p class="text-[11px] sm:text-xs text-sky-200">SMPS YPK PNIEL PAAM</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <div class="hidden md:flex items-center bg-white/10 px-3 py-1.5 rounded-full text-xs">
+                    <i class="fa-solid fa-user-graduate text-amber-300 mr-2"></i>
+                    <span id="nav-student-name">Peserta Didik</span>
+                </div>
+                <!-- Tombol Suara -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="p-2 sm:px-3 sm:py-1.5 bg-sky-600 hover:bg-sky-500 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 shadow" title="Matikan/Hidupkan Suara">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    <span class="hidden sm:inline" id="sound-text">Suara On</span>
+                </button>
+                <!-- Tombol Beranda/Menu -->
+                <button onclick="navigateTo('halaman-pembuka')" class="p-2 sm:px-3 sm:py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="hidden sm:inline">Menu</span>
+                </button>
+                <!-- Tombol Kembali ke Cover Depan -->
+                <button onclick="kembaliKeCover()" class="p-2 sm:px-3 sm:py-1.5 bg-rose-500 hover:bg-rose-400 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow" title="Kembali ke Cover Depan">
+                    <i class="fa-solid fa-door-open"></i>
+                    <span class="hidden sm:inline">Cover</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama Halaman -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-6 w-full max-w-6xl mx-auto">
+
+        <!-- 1. COVER DEPAN -->
+        <section id="cover-depan" class="w-full max-w-3xl glass-card rounded-3xl shadow-2xl overflow-hidden fade-in my-4">
+            <!-- Header Cover -->
+            <div class="bg-gradient-to-r from-sky-700 via-sky-600 to-teal-500 p-6 sm:p-10 text-center text-white relative">
+                <div class="absolute top-3 right-3">
+                    <button onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-volume-high sound-icon-sync"></i>
+                        <span class="sound-text-sync">Suara On</span>
+                    </button>
+                </div>
+                <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-white/20 rounded-2xl mb-4 shadow-inner float-anim">
+                    <i class="fa-solid fa-earth-asia text-4xl sm:text-5xl text-amber-300"></i>
+                </div>
+                <p class="uppercase tracking-widest text-xs sm:text-sm font-semibold text-sky-100 mb-1">Media Pembelajaran Interaktif (MPI)</p>
+                <h1 class="font-heading text-2xl sm:text-4xl font-extrabold mb-2 drop-shadow">SMPS YPK PNIEL PAAM</h1>
+                <div class="inline-block bg-amber-400 text-slate-900 font-bold text-xs sm:text-sm px-4 py-1 rounded-full shadow">
+                    MATERI: PETA • KELAS VII
+                </div>
+            </div>
+
+            <!-- Isi Cover: Form Login & Info Pembuat -->
+            <div class="p-6 sm:p-8 flex flex-col items-center">
+                <!-- Tombol / Aksi Login Peserta Didik -->
+                <div class="w-full max-w-md bg-sky-50 border border-sky-200 rounded-2xl p-5 sm:p-6 shadow-sm mb-8">
+                    <h2 class="font-heading font-bold text-center text-sky-900 text-lg mb-4 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket text-sky-600"></i> Login Peserta Didik
+                    </h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="input-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Peserta Didik</label>
+                            <input type="text" id="input-nama" placeholder="Contoh: Yohanis Wambrauw" class="w-full px-4 py-3 rounded-xl border border-sky-300 focus:ring-2 focus:ring-sky-500 focus:outline-none text-sm font-medium bg-white">
+                        </div>
+                        <div>
+                            <label for="input-kelas" class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                            <input type="text" id="input-kelas" value="Kelas VII" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 text-sm font-bold cursor-not-allowed">
+                        </div>
+                        <button onclick="loginSiswa()" class="w-full py-3.5 bg-gradient-to-r from-sky-600 to-teal-500 hover:from-sky-700 hover:to-teal-600 text-white font-heading font-bold rounded-xl shadow-lg hover:shadow-xl transform active:scale-95 transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-door-open"></i> Login Peserta Didik
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Informasi Pembuat MPI di Bagian Bawah Cover -->
+                <div class="w-full border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
+                    <img src="https://i.ibb.co.com/Zp0dKNpW/Whats-App-Image-2025-10-21-at-18-55-19.jpg" 
+                         alt="Ibu Guru Olga Decy, S.Pd"
+                         referrerpolicy="no-referrer"
+                         onerror="this.onerror=null; this.src='https://placehold.co/150x150/0284c7/ffffff?text=Ibu+Olga';"
+                         class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-sky-500 shadow-lg bg-sky-100">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider font-bold text-sky-600">Pembuat MPI</p>
+                        <h3 class="font-heading font-extrabold text-lg sm:text-xl text-slate-800">Ibu Guru Olga Decy, S.Pd</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Guru SMPS YPK PNIEL PAAM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN PEMBUKA -->
+        <section id="halaman-pembuka" class="hidden w-full glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="text-center mb-8">
+                <span class="inline-block px-4 py-1 bg-amber-100 text-amber-800 font-bold text-xs rounded-full mb-3 border border-amber-300">
+                    <i class="fa-solid fa-sparkles mr-1"></i> Ruang Belajar Interaktif
+                </span>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold text-sky-900 mb-2">
+                    Selamat Belajar, <span id="greeting-name" class="text-teal-600">Peserta Didik</span>!
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 font-medium">
+                    <span class="font-bold text-sky-700">Kelas VII</span> • SMPS YPK PNIEL PAAM
+                </p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2 max-w-xl mx-auto">
+                    Silakan pilih menu belajar di bawah ini secara berurutan agar kamu semakin pintar memahami Peta Indonesia!
+                </p>
+            </div>
+
+            <!-- Kolom-kolom Menu Navigasi Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Kolom 1: Tujuan Pembelajaran -->
+                <button onclick="navigateTo('tujuan-pembelajaran')" class="group text-left bg-white p-5 rounded-2xl border-2 border-sky-100 hover:border-sky-500 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4 group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">1. Tujuan Pembelajaran</h3>
+                        <p class="text-xs text-slate-500">Apa saja yang akan kita pelajari dan kuasai hari ini?</p>
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-sky-600 flex items-center gap-1">Buka Halaman <i class="fa-solid fa-arrow-right"></i></div>
+                </button>
+
+                <!-- Kolom 2: Asesmen Awal -->
+                <button onclick="navigateTo('asesmen-awal')" class="group text-left bg-white p-5 rounded-2xl border-2 border-amber-100 hover:border-amber-500 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4 group-hover:bg-amber-500 group-hover:text-white transition">
+                            <i class="fa-solid fa-clipboard-question"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">2. Asesmen Awal</h3>
+                        <p class="text-xs text-slate-500">5 soal studi kasus sederhana untuk mengenal kemampuan awalmu.</p>
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-amber-600 flex items-center gap-1">Mulai Jawab <i class="fa-solid fa-arrow-right"></i></div>
+                </button>
+
+                <!-- Kolom 3: Materi -->
+                <button onclick="navigateTo('materi')" class="group text-left bg-white p-5 rounded-2xl border-2 border-teal-100 hover:border-teal-500 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">3. Materi Peta</h3>
+                        <p class="text-xs text-slate-500">Simbol peta, skala peta, dan letak wilayah Indonesia.</p>
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-teal-600 flex items-center gap-1">Pelajari Materi <i class="fa-solid fa-arrow-right"></i></div>
+                </button>
+
+                <!-- Kolom 4: Game Edukasi -->
+                <button onclick="navigateTo('game-edukasi')" class="group text-left bg-white p-5 rounded-2xl border-2 border-purple-100 hover:border-purple-500 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">4. Game Edukasi</h3>
+                        <p class="text-xs text-slate-500">Game Petualangan mencari Harta Karun di Pulau Peta!</p>
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-purple-600 flex items-center gap-1">Mainkan Game <i class="fa-solid fa-arrow-right"></i></div>
+                </button>
+
+                <!-- Kolom 5: Asesmen Akhir -->
+                <button onclick="navigateTo('asesmen-akhir')" class="group text-left bg-white p-5 rounded-2xl border-2 border-rose-100 hover:border-rose-500 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4 group-hover:bg-rose-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">5. Asesmen Akhir</h3>
+                        <p class="text-xs text-slate-500">10 soal pilihan ganda dilengkapi tombol Simpan & Kirim.</p>
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-rose-600 flex items-center gap-1">Kerjakan Evaluasi <i class="fa-solid fa-arrow-right"></i></div>
+                </button>
+
+                <!-- Kolom 6: Refleksi -->
+                <button onclick="navigateTo('refleksi')" class="group text-left bg-white p-5 rounded-2xl border-2 border-emerald-100 hover:border-emerald-500 shadow-md hover:shadow-xl transition transform hover:-translate-y-1 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-face-smile-beam"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-800 mb-1">6. Refleksi</h3>
+                        <p class="text-xs text-slate-500">Ceritakan perasaanmu setelah belajar materi peta hari ini.</p>
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-emerald-600 flex items-center gap-1">Isi Refleksi <i class="fa-solid fa-arrow-right"></i></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. TUJUAN PEMBELAJARAN -->
+        <section id="tujuan-pembelajaran" class="hidden w-full max-w-4xl glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                <div class="bg-sky-600 text-white p-3 rounded-2xl shadow"><i class="fa-solid fa-bullseye text-2xl"></i></div>
+                <div>
+                    <h2 class="font-heading text-2xl font-extrabold text-sky-900">Tujuan Pembelajaran</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Hal penting yang akan kamu capai hari ini:</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-start gap-4 bg-white p-5 rounded-2xl shadow-sm border-l-4 border-sky-500">
+                    <div class="flex-shrink-0 w-10 h-10 bg-sky-100 text-sky-700 font-heading font-extrabold rounded-full flex items-center justify-center text-lg">1</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg">Memahami Kegunaan Peta</h3>
+                        <p class="text-sm text-slate-600 mt-1">Peserta didik memahami pentingnya kegunaan Peta dalam kehidupan sehari-hari.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white p-5 rounded-2xl shadow-sm border-l-4 border-teal-500">
+                    <div class="flex-shrink-0 w-10 h-10 bg-teal-100 text-teal-700 font-heading font-extrabold rounded-full flex items-center justify-center text-lg">2</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg">Menganalisa Warna & Menghitung Skala</h3>
+                        <p class="text-sm text-slate-600 mt-1">Peserta didik mampu menganalisa Peta berdasarkan <strong>warna dalam peta</strong> dan menghitung <strong>skala peta</strong> secara sederhana.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white p-5 rounded-2xl shadow-sm border-l-4 border-amber-500">
+                    <div class="flex-shrink-0 w-10 h-10 bg-amber-100 text-amber-700 font-heading font-extrabold rounded-full flex items-center justify-center text-lg">3</div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-base sm:text-lg">Menggambar Peta Wilayah Indonesia</h3>
+                        <p class="text-sm text-slate-600 mt-1">Peserta didik mampu menggambar Peta wilayah Indonesia dengan baik.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap justify-between gap-3">
+                <button onclick="navigateTo('halaman-pembuka')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <button onclick="navigateTo('asesmen-awal')" class="px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center gap-2">
+                    Lanjut: Asesmen Awal <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. ASESMEN AWAL (5 Studi Kasus Sederhana) -->
+        <section id="asesmen-awal" class="hidden w-full max-w-4xl glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="flex items-center gap-3 mb-4 border-b border-slate-200 pb-4">
+                <div class="bg-amber-500 text-white p-3 rounded-2xl shadow"><i class="fa-solid fa-clipboard-question text-2xl"></i></div>
+                <div>
+                    <h2 class="font-heading text-2xl font-extrabold text-sky-900">Asesmen Awal</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Jawablah 5 cerita singkat berikut sesuai pengetahuanmu!</p>
+                </div>
+            </div>
+
+            <div id="asesmen-awal-container" class="space-y-5">
+                <!-- Diisi otomatis lewat JavaScript -->
+            </div>
+
+            <div class="mt-6 text-center">
+                <button onclick="cekAsesmenAwal()" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 text-slate-900 font-heading font-bold rounded-xl shadow-lg transition">
+                    <i class="fa-solid fa-check-circle mr-1"></i> Cek Hasil Asesmen Awal
+                </button>
+                <div id="hasil-awal-box" class="hidden mt-4 p-4 rounded-2xl bg-sky-50 border border-sky-300 text-sky-900 font-bold text-sm sm:text-base"></div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap justify-between gap-3">
+                <button onclick="navigateTo('tujuan-pembelajaran')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <button onclick="navigateTo('materi')" class="px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center gap-2">
+                    Lanjut: Materi Peta <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. MATERI PETA -->
+        <section id="materi" class="hidden w-full max-w-5xl glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                <div class="bg-teal-600 text-white p-3 rounded-2xl shadow"><i class="fa-solid fa-book-open-reader text-2xl"></i></div>
+                <div>
+                    <h2 class="font-heading text-2xl font-extrabold text-sky-900">Materi: Mengenal Peta</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Pilih tab di bawah ini untuk membaca materi dengan mudah.</p>
+                </div>
+            </div>
+
+            <!-- Tab Navigasi Materi -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button onclick="switchMateriTab('simbol')" id="tab-simbol" class="materi-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-teal-600 text-white shadow transition">
+                    1. Simbol & Warna Peta
+                </button>
+                <button onclick="switchMateriTab('skala')" id="tab-skala" class="materi-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition">
+                    2. Skala Peta
+                </button>
+                <button onclick="switchMateriTab('letak')" id="tab-letak" class="materi-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition">
+                    3. Letak Indonesia
+                </button>
+            </div>
+
+            <!-- Isi Tab 1: Simbol & Warna -->
+            <div id="content-simbol" class="materi-content space-y-4 fade-in">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-heading font-bold text-lg text-teal-800 mb-2">Apa itu Peta?</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>Peta</strong> adalah gambar permukaan bumi pada bidang datar (seperti kertas) yang diperkecil. Peta membantu kita mengetahui <strong>arah jalan, letak pulau, gunung, laut, dan batas wilayah</strong>.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-palette text-teal-600"></i> Arti Warna dalam Peta</h4>
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-blue-500 border shadow-sm"></span> <span><strong>Biru:</strong> Laut, sungai, danau.</span></li>
+                            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-green-500 border shadow-sm"></span> <span><strong>Hijau:</strong> Dataran rendah (hutan, kampung).</span></li>
+                            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-yellow-400 border shadow-sm"></span> <span><strong>Kuning:</strong> Dataran tinggi / bukit.</span></li>
+                            <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-amber-800 border shadow-sm"></span> <span><strong>Cokelat:</strong> Gunung atau pegunungan tinggi.</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-icons text-teal-600"></i> Contoh Simbol Peta</h4>
+                        <ul class="space-y-2.5 text-sm">
+                            <li class="flex items-center gap-3"><span class="w-6 text-center text-red-600 font-bold">▲</span> <span><strong>Segitiga:</strong> Gunung (Merah = berapi).</span></li>
+                            <li class="flex items-center gap-3"><span class="w-6 text-center text-blue-600 font-bold"><i class="fa-solid fa-anchor"></i></span> <span><strong>Jangkar:</strong> Pelabuhan laut.</span></li>
+                            <li class="flex items-center gap-3"><span class="w-6 text-center text-slate-700 font-bold"><i class="fa-solid fa-plane"></i></span> <span><strong>Pesawat:</strong> Bandara udara.</span></li>
+                            <li class="flex items-center gap-3"><span class="w-6 text-center text-red-500 font-bold"><i class="fa-solid fa-square"></i></span> <span><strong>Kotak Merah:</strong> Ibu kota provinsi.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isi Tab 2: Skala Peta -->
+            <div id="content-skala" class="hidden materi-content space-y-4 fade-in">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-heading font-bold text-lg text-sky-800 mb-2">Mengenal Skala Peta dengan Mudah</h3>
+                    <p class="text-sm text-slate-700 mb-3">
+                        <strong>Skala</strong> adalah perbandingan antara <strong>jarak di peta</strong> dengan <strong>jarak sebenarnya</strong> di lapangan.
+                    </p>
+                    <div class="bg-sky-50 border border-sky-200 p-4 rounded-xl text-sm text-sky-900">
+                        <p class="font-bold mb-1">Contoh Paling Mudah:</p>
+                        <p>Jika tertulis skala <strong>1 : 100.000</strong>, artinya:</p>
+                        <p class="mt-1">👉 <strong>1 cm di peta</strong> = <strong>100.000 cm</strong> sebenarnya = <strong>1 km (kilometer)</strong> di lapangan.</p>
+                    </div>
+                </div>
+
+                <!-- Kalkulator Skala Interaktif Sederhana -->
+                <div class="bg-gradient-to-r from-sky-50 to-teal-50 p-5 rounded-2xl border border-sky-200">
+                    <h4 class="font-heading font-bold text-slate-800 mb-3"><i class="fa-solid fa-calculator text-sky-600 mr-1"></i> Coba Hitung Jarak Sebenarnya!</h4>
+                    <p class="text-xs text-slate-600 mb-4">Anggap skala peta adalah <strong>1 : 100.000</strong> (1 cm = 1 km).</p>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-full sm:w-auto">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jarak di Peta (cm):</label>
+                            <input type="number" id="calc-cm" value="3" min="1" max="100" oninput="hitungSkalaSederhana()" class="w-full sm:w-32 px-4 py-2 rounded-xl border border-sky-300 font-bold text-lg text-center">
+                        </div>
+                        <div class="text-2xl font-bold text-sky-600">=</div>
+                        <div class="bg-white px-6 py-3 rounded-xl border-2 border-teal-400 shadow-sm text-center w-full sm:w-auto">
+                            <span class="block text-[11px] font-bold text-slate-500">Jarak Sebenarnya</span>
+                            <span id="calc-hasil" class="font-heading font-extrabold text-xl text-teal-600">3 km</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Isi Tab 3: Letak Wilayah Indonesia -->
+            <div id="content-letak" class="hidden materi-content space-y-4 fade-in">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-heading font-bold text-lg text-emerald-800 mb-2">Letak Wilayah Indonesia</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                        Indonesia adalah negara kepulauan yang sangat luas, membentang dari <strong>Sabang</strong> (ujung barat) sampai <strong>Merauke</strong> (ujung timur di Papua).
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                            <h4 class="font-bold text-emerald-900 mb-1"><i class="fa-solid fa-compass mr-1"></i> Diantara 2 Benua</h4>
+                            <p class="text-sm text-emerald-800">1. Benua <strong>Asia</strong><br>2. Benua <strong>Australia</strong></p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <h4 class="font-bold text-blue-900 mb-1"><i class="fa-solid fa-water mr-1"></i> Diantara 2 Samudra</h4>
+                            <p class="text-sm text-blue-800">1. Samudra <strong>Hindia</strong><br>2. Samudra <strong>Pasifik</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap justify-between gap-3">
+                <button onclick="navigateTo('asesmen-awal')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <button onclick="navigateTo('game-edukasi')" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center gap-2">
+                    Lanjut: Game Edukasi <i class="fa-solid fa-gamepad"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. GAME EDUKASI (Petualangan Pulau Peta) -->
+        <section id="game-edukasi" class="hidden w-full max-w-4xl glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-slate-200 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-purple-600 text-white p-3 rounded-2xl shadow"><i class="fa-solid fa-gamepad text-2xl"></i></div>
+                    <div>
+                        <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-purple-900">Petualangan Pulau Peta</h2>
+                        <p class="text-xs text-slate-500">Jawab tantangan untuk maju menuju Harta Karun!</p>
+                    </div>
+                </div>
+                <div class="bg-amber-100 border border-amber-300 px-4 py-1.5 rounded-full font-bold text-amber-800 text-sm">
+                    ⭐ Skor: <span id="game-score">0</span>
+                </div>
+            </div>
+
+            <!-- Jalur Petualangan (Progress Map) -->
+            <div class="bg-gradient-to-r from-sky-200 via-emerald-100 to-amber-100 p-4 rounded-2xl mb-6 border border-sky-300 relative">
+                <div class="flex items-center justify-between relative z-10">
+                    <div id="pos-0" class="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold shadow-lg ring-4 ring-white text-lg">🚤</div>
+                    <div id="pos-1" class="w-9 h-9 rounded-full bg-white text-slate-400 flex items-center justify-center font-bold border-2 border-slate-300">1</div>
+                    <div id="pos-2" class="w-9 h-9 rounded-full bg-white text-slate-400 flex items-center justify-center font-bold border-2 border-slate-300">2</div>
+                    <div id="pos-3" class="w-9 h-9 rounded-full bg-white text-slate-400 flex items-center justify-center font-bold border-2 border-slate-300">3</div>
+                    <div id="pos-4" class="w-10 h-10 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center font-bold shadow text-lg">🏆</div>
+                </div>
+                <div class="absolute top-1/2 left-8 right-8 h-1.5 bg-white/70 -translate-y-1/2 z-0 rounded-full"></div>
+            </div>
+
+            <!-- Area Tantangan Game -->
+            <div id="game-stage" class="bg-white rounded-2xl p-6 shadow-md border-2 border-purple-100 text-center">
+                <h3 id="game-question-title" class="font-heading font-bold text-lg text-slate-800 mb-2">Pos 1: Mulai Petualangan!</h3>
+                <p id="game-question-text" class="text-sm sm:text-base text-slate-600 mb-6">Ayo bantu kapten kapal menemukan Harta Karun dengan menjawab 4 teka-teki peta!</p>
+                <div id="game-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+                    <button onclick="startGame()" class="sm:col-span-2 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-heading font-bold rounded-xl shadow-lg text-base transition">
+                        <i class="fa-solid fa-play mr-2"></i> Mulai Petualangan
+                    </button>
+                </div>
+                <p id="game-feedback" class="mt-4 text-sm font-bold min-h-[20px]"></p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap justify-between gap-3">
+                <button onclick="navigateTo('materi')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <button onclick="navigateTo('asesmen-akhir')" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center gap-2">
+                    Lanjut: Asesmen Akhir <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. ASESMEN AKHIR (10 Pilihan Ganda + Tombol Simpan & Kirim) -->
+        <section id="asesmen-akhir" class="hidden w-full max-w-4xl glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="flex items-center gap-3 mb-4 border-b border-slate-200 pb-4">
+                <div class="bg-rose-600 text-white p-3 rounded-2xl shadow"><i class="fa-solid fa-file-signature text-2xl"></i></div>
+                <div>
+                    <h2 class="font-heading text-2xl font-extrabold text-sky-900">Asesmen Akhir</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Pilihlah satu jawaban yang paling benar (10 Soal).</p>
+                </div>
+            </div>
+
+            <div id="asesmen-akhir-container" class="space-y-5 max-h-[60vh] overflow-y-auto pr-2">
+                <!-- Diisi otomatis lewat JavaScript -->
+            </div>
+
+            <!-- Tombol Simpan & Kirim sesuai permintaan -->
+            <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-4">
+                <button onclick="simpanAsesmenAkhir()" class="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-heading font-bold rounded-xl shadow-md transition flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan
+                </button>
+                <button id="btn-kirim-akhir" onclick="kirimAsesmenAkhir()" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold rounded-xl shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Kirim
+                </button>
+            </div>
+
+            <div id="hasil-akhir-box" class="hidden mt-5 p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-center fade-in"></div>
+
+            <div class="mt-8 flex flex-wrap justify-between gap-3">
+                <button onclick="navigateTo('game-edukasi')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <button onclick="navigateTo('refleksi')" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center gap-2">
+                    Lanjut: Refleksi <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 8. REFLEKSI -->
+        <section id="refleksi" class="hidden w-full max-w-3xl glass-card rounded-3xl shadow-2xl p-6 sm:p-10 fade-in my-4">
+            <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                <div class="bg-emerald-600 text-white p-3 rounded-2xl shadow"><i class="fa-solid fa-face-smile-beam text-2xl"></i></div>
+                <div>
+                    <h2 class="font-heading text-2xl font-extrabold text-sky-900">Refleksi Pembelajaran</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Bagaimana perasaanmu setelah belajar materi Peta hari ini?</p>
+                </div>
+            </div>
+
+            <div class="text-center mb-6">
+                <p class="font-bold text-slate-700 mb-4">Pilih ikon perasaanmu:</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="pilihPerasaan('Sangat Senang')" class="mood-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 transition w-28 flex flex-col items-center gap-2 shadow-sm">
+                        <span class="text-4xl">🤩</span>
+                        <span class="text-xs font-bold text-slate-700">Sangat Senang</span>
+                    </button>
+                    <button onclick="pilihPerasaan('Senang')" class="mood-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-sky-500 hover:bg-sky-50 transition w-28 flex flex-col items-center gap-2 shadow-sm">
+                        <span class="text-4xl">😊</span>
+                        <span class="text-xs font-bold text-slate-700">Senang</span>
+                    </button>
+                    <button onclick="pilihPerasaan('Biasa Saja')" class="mood-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-500 hover:bg-amber-50 transition w-28 flex flex-col items-center gap-2 shadow-sm">
+                        <span class="text-4xl">😐</span>
+                        <span class="text-xs font-bold text-slate-700">Biasa Saja</span>
+                    </button>
+                    <button onclick="pilihPerasaan('Perlu Bantuan')" class="mood-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-rose-500 hover:bg-rose-50 transition w-28 flex flex-col items-center gap-2 shadow-sm">
+                        <span class="text-4xl">😅</span>
+                        <span class="text-xs font-bold text-slate-700">Masih Bingung</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label for="catatan-refleksi" class="block text-sm font-bold text-slate-700 mb-2">Tuliskan pesan atau hal baru yang kamu pelajari:</label>
+                <textarea id="catatan-refleksi" rows="3" placeholder="Contoh: Hari ini saya senang karena sudah mengerti warna biru di peta itu laut..." class="w-full p-4 rounded-2xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm"></textarea>
+            </div>
+
+            <div class="text-center">
+                <button onclick="kirimRefleksi()" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-bold rounded-xl shadow-lg transition">
+                    <i class="fa-solid fa-heart mr-1"></i> Simpan Refleksi
+                </button>
+            </div>
+
+            <div class="mt-8 flex justify-start">
+                <button onclick="navigateTo('halaman-pembuka')" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Kembali ke Menu Utama
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="text-center py-3 text-white/80 text-xs font-medium drop-shadow">
+        © 2026 SMPS YPK PNIEL PAAM • MPI Peta Kelas VII • Ibu Guru Olga Decy, S.Pd
+    </footer>
+
+    <!-- Modal / Message Box Kustom (Pengganti alert) -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl fade-in">
+            <div id="modal-icon" class="w-14 h-14 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h3 id="modal-title" class="font-heading font-bold text-lg text-slate-800 mb-2">Informasi</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mb-6"></p>
+            <button onclick="closeModal()" class="w-full py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl transition">
+                Oke, Mengerti
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // KONFIGURASI GOOGLE APPS SCRIPT (Tempel URL Web App di sini)
+        // ============================================================
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwMKfsreMmov1fQH6glF_G4Rz46jOXKc5wflLpyFslgPd1L6SxiZb607KVmwxK59Vd/exec";
+
+        // --- 1. SISTEM SUARA (Tone.js) ---
+        let soundEnabled = true;
+        let synth;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                initAudio();
+                if (!synth) return;
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "16n");
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n");
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("A3", "8n");
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "4n");
+                }
+            } catch (e) {
+                console.log("Audio tidak dapat diputar:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            if (icon) icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            if (text) text.textContent = soundEnabled ? 'Suara On' : 'Suara Off';
+            
+            document.querySelectorAll('.sound-icon-sync').forEach(el => {
+                el.className = soundEnabled ? 'fa-solid fa-volume-high sound-icon-sync' : 'fa-solid fa-volume-xmark sound-icon-sync';
+            });
+            document.querySelectorAll('.sound-text-sync').forEach(el => {
+                el.textContent = soundEnabled ? 'Suara On' : 'Suara Off';
+            });
+            if (soundEnabled) playSound('click');
+        }
+
+        // --- 2. MODAL KUSTOM ---
+        function showModal(title, message, iconClass = 'fa-circle-info', colorClass = 'bg-sky-100 text-sky-600') {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const iconWrap = document.getElementById('modal-icon');
+            iconWrap.className = `w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl mb-4 ${colorClass}`;
+            iconWrap.innerHTML = `<i class="fa-solid ${iconClass}"></i>`;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            playSound('click');
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // --- 3. NAVIGASI & LOGIN ---
+        let studentName = "Peserta Didik";
+
+        function loginSiswa() {
+            playSound('correct');
+            const inputNama = document.getElementById('input-nama').value.trim();
+            if (!inputNama) {
+                showModal("Nama Belum Diisi", "Silakan ketik namamu terlebih dahulu sebelum masuk ya!", "fa-user-pen", "bg-amber-100 text-amber-600");
+                return;
+            }
+            studentName = inputNama;
+            document.getElementById('greeting-name').textContent = studentName;
+            document.getElementById('nav-student-name').textContent = studentName;
+            document.getElementById('top-nav').classList.remove('hidden');
+            navigateTo('halaman-pembuka');
+        }
+
+        function navigateTo(sectionId) {
+            playSound('click');
+            const sections = ['cover-depan', 'halaman-pembuka', 'tujuan-pembelajaran', 'asesmen-awal', 'materi', 'game-edukasi', 'asesmen-akhir', 'refleksi'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function kembaliKeCover() {
+            playSound('click');
+            document.getElementById('top-nav').classList.add('hidden');
+            navigateTo('cover-depan');
+        }
+
+        // --- 4. ASESMEN AWAL (5 Studi Kasus Sederhana) ---
+        const soalAwal = [
+            {
+                q: "1. Beni ingin pergi ke rumah temannya di kampung sebelah, tetapi ia bingung jalan. Benda apa yang paling membantu Beni?",
+                opts: ["Peta", "Bola sepak", "Buku gambar"],
+                ans: 0
+            },
+            {
+                q: "2. Di sebuah peta, ada daerah yang berwarna BIRU sangat luas. Daerah apakah itu?",
+                opts: ["Gunung", "Laut", "Hutan"],
+                ans: 1
+            },
+            {
+                q: "3. Paman melihat simbol gambar segitiga merah ▲ di peta. Simbol itu artinya ada...",
+                opts: ["Pasar", "Pelabuhan", "Gunung berapi"],
+                ans: 2
+            },
+            {
+                q: "4. Jika di peta tertulis jarak 1 cm sama dengan 1 km sebenarnya, maka jika jarak di peta 2 cm, jarak sebenarnya adalah...",
+                opts: ["1 km", "2 km", "5 km"],
+                ans: 1
+            },
+            {
+                q: "5. Maria tinggal di Papua yang berada di ujung TIMUR Indonesia. Pulau yang paling dekat dengan Papua di arah barat adalah...",
+                opts: ["Maluku", "Sumatra", "Kalimantan"],
+                ans: 0
+            }
+        ];
+
+        function renderAsesmenAwal() {
+            const container = document.getElementById('asesmen-awal-container');
+            container.innerHTML = soalAwal.map((item, i) => `
+                <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-3">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.opts.map((opt, j) => `
+                            <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-100 hover:bg-sky-50 cursor-pointer transition text-sm">
+                                <input type="radio" name="awal_${i}" value="${j}" class="w-4 h-4 text-sky-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cekAsesmenAwal() {
+            let benar = 0;
+            soalAwal.forEach((item, i) => {
+                const chosen = document.querySelector(`input[name="awal_${i}"]:checked`);
+                if (chosen && parseInt(chosen.value) === item.ans) {
+                    benar++;
+                }
+            });
+            playSound(benar >= 3 ? 'correct' : 'click');
+            const box = document.getElementById('hasil-awal-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `Hebat, ${studentName}! Kamu menjawab benar <strong>${benar} dari 5</strong> soal. Yuk lanjut baca materi agar semakin pintar!`;
+        }
+
+        // --- 5. MATERI TAB & KALKULATOR SKALA ---
+        function switchMateriTab(tabName) {
+            playSound('click');
+            document.querySelectorAll('.materi-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.materi-tab').forEach(btn => {
+                btn.className = "materi-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-teal-50 border border-slate-200 transition";
+            });
+            document.getElementById(`tab-${tabName}`).className = "materi-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-teal-600 text-white shadow transition";
+        }
+
+        function hitungSkalaSederhana() {
+            const cm = parseFloat(document.getElementById('calc-cm').value) || 0;
+            document.getElementById('calc-hasil').textContent = `${cm} km`;
+        }
+
+        // --- 6. GAME EDUKASI (Petualangan) ---
+        const gameLevels = [
+            {
+                title: "Pos 1: Menyeberangi Laut",
+                q: "Warna apakah yang menunjukkan laut di peta?",
+                opts: ["Biru", "Merah", "Hitam", "Cokelat"],
+                ans: 0
+            },
+            {
+                title: "Pos 2: Melewati Dataran",
+                q: "Jika 1 cm di peta = 1 km sebenarnya. Jarak 4 cm di peta sama dengan berapa km?",
+                opts: ["2 km", "4 km", "8 km", "10 km"],
+                ans: 1
+            },
+            {
+                title: "Pos 3: Mendekati Pelabuhan",
+                q: "Simbol gambar jangkar pada peta artinya tempat...",
+                opts: ["Bandara", "Sekolah", "Pelabuhan Laut", "Gunung"],
+                ans: 2
+            },
+            {
+                title: "Pos 4: Menuju Harta Karun!",
+                q: "Indonesia terletak di antara Benua Asia dan Benua...",
+                opts: ["Eropa", "Afrika", "Australia", "Amerika"],
+                ans: 2
+            }
+        ];
+
+        let currentLevel = 0;
+        let gameScore = 0;
+
+        function startGame() {
+            playSound('click');
+            currentLevel = 0;
+            gameScore = 0;
+            document.getElementById('game-score').textContent = gameScore;
+            updateGameMap(0);
+            showGameLevel();
+        }
+
+        function updateGameMap(level) {
+            for (let i = 0; i <= 4; i++) {
+                const el = document.getElementById(`pos-${i}`);
+                if (i === level) {
+                    el.className = "w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold shadow-lg ring-4 ring-white text-lg transition-all";
+                    el.textContent = "🚤";
+                } else if (i < level) {
+                    el.className = "w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold shadow text-sm";
+                    el.textContent = "✓";
+                } else if (i === 4) {
+                    el.className = "w-10 h-10 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center font-bold shadow text-lg";
+                    el.textContent = "🏆";
+                } else {
+                    el.className = "w-9 h-9 rounded-full bg-white text-slate-400 flex items-center justify-center font-bold border-2 border-slate-300 text-sm";
+                    el.textContent = i;
+                }
+            }
+        }
+
+        function showGameLevel() {
+            const lvl = gameLevels[currentLevel];
+            document.getElementById('game-question-title').textContent = lvl.title;
+            document.getElementById('game-question-text').textContent = lvl.q;
+            document.getElementById('game-feedback').textContent = "";
+            
+            const optsDiv = document.getElementById('game-options');
+            optsDiv.innerHTML = lvl.opts.map((opt, idx) => `
+                <button onclick="answerGame(${idx})" class="py-3 px-4 bg-purple-50 hover:bg-purple-600 hover:text-white border-2 border-purple-200 font-bold text-slate-700 rounded-xl transition shadow-sm">
+                    ${opt}
+                </button>
+            `).join('');
+        }
+
+        function answerGame(idx) {
+            const lvl = gameLevels[currentLevel];
+            const fb = document.getElementById('game-feedback');
+            if (idx === lvl.ans) {
+                playSound('correct');
+                gameScore += 25;
+                document.getElementById('game-score').textContent = gameScore;
+                currentLevel++;
+                updateGameMap(currentLevel);
+
+                if (currentLevel >= gameLevels.length) {
+                    playSound('win');
+                    document.getElementById('game-question-title').textContent = "🎉 Hore! Harta Karun Ditemukan!";
+                    document.getElementById('game-question-text').textContent = `Selamat ${studentName}! Kamu berhasil menyelesaikan petualangan dengan skor ${gameScore}!`;
+                    document.getElementById('game-options').innerHTML = `
+                        <button onclick="startGame()" class="sm:col-span-2 py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow">Main Lagi</button>
+                    `;
+                    fb.textContent = "";
+                } else {
+                    fb.className = "mt-4 text-sm font-bold text-emerald-600";
+                    fb.textContent = "Benar sekali! Kapal maju ke pos berikutnya...";
+                    setTimeout(showGameLevel, 900);
+                }
+            } else {
+                playSound('wrong');
+                fb.className = "mt-4 text-sm font-bold text-rose-600";
+                fb.textContent = "Ups, kurang tepat! Ayo coba pilih jawaban lain.";
+            }
+        }
+
+        // --- 7. ASESMEN AKHIR (10 Soal Pilihan Ganda) ---
+        const soalAkhir = [
+            { q: "1. Peta adalah gambar permukaan bumi pada bidang datar yang...", opts: ["Diperbesar", "Diperkecil", "Dihapus", "Dipotong"], ans: 1 },
+            { q: "2. Salah satu kegunaan peta adalah untuk mengetahui...", opts: ["Rasa makanan", "Arah dan letak tempat", "Harga buku", "Warna baju"], ans: 1 },
+            { q: "3. Warna BIRU pada peta digunakan untuk menggambarkan...", opts: ["Gunung", "Hutan", "Laut dan sungai", "Jalan raya"], ans: 2 },
+            { q: "4. Warna HIJAU pada peta menunjukkan daerah...", opts: ["Dataran rendah", "Laut dalam", "Gurun pasir", "Es"], ans: 0 },
+            { q: "5. Warna COKELAT pada peta menunjukkan daerah...", opts: ["Danau", "Pantai", "Pegunungan tinggi", "Kota"], ans: 2 },
+            { q: "6. Simbol gambar pesawat ✈ pada peta berarti...", opts: ["Pelabuhan", "Bandara", "Stasiun", "Pasar"], ans: 1 },
+            { q: "7. Simbol gambar jangkar ⚓ pada peta berarti...", opts: ["Pelabuhan laut", "Gunung", "Sungai", "Sawah"], ans: 0 },
+            { q: "8. Jika 1 cm di peta = 1 km sebenarnya, maka jarak 3 cm di peta adalah...", opts: ["1 km", "2 km", "3 km", "4 km"], ans: 2 },
+            { q: "9. Indonesia terletak di antara 2 Benua, yaitu Benua Asia dan Benua...", opts: ["Afrika", "Eropa", "Australia", "Amerika"], ans: 2 },
+            { q: "10. Ujung paling timur wilayah Indonesia berada di Pulau Papua, yaitu kota...", opts: ["Sabang", "Merauke", "Medan", "Jakarta"], ans: 1 }
+        ];
+
+        function renderAsesmenAkhir() {
+            const container = document.getElementById('asesmen-akhir-container');
+            container.innerHTML = soalAkhir.map((item, i) => `
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+                    <p class="font-bold text-slate-800 text-sm mb-2.5">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.opts.map((opt, j) => `
+                            <label class="flex items-center gap-2.5 p-2 rounded-xl border border-slate-100 hover:bg-rose-50 cursor-pointer transition text-sm">
+                                <input type="radio" name="akhir_${i}" value="${j}" class="w-4 h-4 text-rose-600">
+                                <span>${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function simpanAsesmenAkhir() {
+            playSound('click');
+            const jawaban = {};
+            soalAkhir.forEach((_, i) => {
+                const chosen = document.querySelector(`input[name="akhir_${i}"]:checked`);
+                if (chosen) jawaban[i] = parseInt(chosen.value);
+            });
+            localStorage.setItem('mpi_ypk_jawaban_akhir', JSON.stringify(jawaban));
+            showModal("Jawaban Disimpan", "Jawaban sementara kamu berhasil disimpan di perangkat ini. Jangan lupa klik tombol 'Kirim' jika sudah selesai semua ya!", "fa-floppy-disk", "bg-sky-100 text-sky-600");
+        }
+
+        async function kirimAsesmenAkhir() {
+            let benar = 0;
+            let terjawab = 0;
+            soalAkhir.forEach((item, i) => {
+                const chosen = document.querySelector(`input[name="akhir_${i}"]:checked`);
+                if (chosen) {
+                    terjawab++;
+                    if (parseInt(chosen.value) === item.ans) benar++;
+                }
+            });
+
+            if (terjawab < soalAkhir.length) {
+                showModal("Belum Selesai", `Kamu baru menjawab ${terjawab} dari 10 soal. Yuk lengkapi semua soal terlebih dahulu sebelum mengirim!`, "fa-circle-exclamation", "bg-amber-100 text-amber-600");
+                return;
+            }
+
+            const nilai = benar * 10;
+            const btnKirim = document.getElementById('btn-kirim-akhir');
+            btnKirim.disabled = true;
+            btnKirim.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...`;
+
+            // Kirim ke Google Spreadsheet jika URL sudah diisi
+            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim() !== "") {
+                try {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            nama: studentName,
+                            kelas: "Kelas VII",
+                            benar: benar,
+                            nilai: nilai
+                        })
+                    });
+                } catch (err) {
+                    console.log("Gagal kirim ke Google Sheets:", err);
+                }
+            }
+
+            btnKirim.disabled = false;
+            btnKirim.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim`;
+
+            playSound(nilai >= 70 ? 'win' : 'click');
+            const box = document.getElementById('hasil-akhir-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Asesmen Akhir Terkirim!</p>
+                <h3 class="font-heading text-2xl font-extrabold text-emerald-900 mt-1">Nilai Kamu: ${nilai}</h3>
+                <p class="text-sm text-slate-700 mt-1">Nama: <strong>${studentName}</strong> • Benar: <strong>${benar} / 10</strong></p>
+            `;
+            showModal("Berhasil Dikirim!", `Terima kasih ${studentName}. Jawabanmu sudah berhasil dikirim. Nilai kamu adalah ${nilai}!`, "fa-circle-check", "bg-emerald-100 text-emerald-600");
+        }
+
+        // --- 8. REFLEKSI ---
+        let selectedMood = "";
+
+        function pilihPerasaan(mood) {
+            playSound('click');
+            selectedMood = mood;
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-emerald-400', 'bg-emerald-50');
+            });
+            event.currentTarget.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-50');
+        }
+
+        function kirimRefleksi() {
+            if (!selectedMood) {
+                showModal("Pilih Perasaan", "Silakan klik salah satu ikon perasaanmu terlebih dahulu ya!", "fa-face-smile", "bg-amber-100 text-amber-600");
+                return;
+            }
+            playSound('win');
+            showModal("Terima Kasih!", `Refleksi ${studentName} (${selectedMood}) sudah tersimpan. Tetap semangat belajar ya, Tuhan memberkati!`, "fa-heart", "bg-emerald-100 text-emerald-600");
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            renderAsesmenAwal();
+            renderAsesmenAkhir();
+        };
+    </script>
+</body>
+</html>
